@@ -6,7 +6,8 @@ export async function POST(request: NextRequest) {
 
   if (reset === 'true') {
     try {
-      const response = await fetch('http://localhost:8000/api/reset', {
+      const backendUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
+      const response = await fetch(`${backendUrl}/api/reset`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -31,7 +32,8 @@ export async function POST(request: NextRequest) {
   // Handle prediction request
   try {
     const data = await request.json();
-    const response = await fetch('http://localhost:8000/api/predict', {
+    const backendUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
+    const response = await fetch(`${backendUrl}/api/predict`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

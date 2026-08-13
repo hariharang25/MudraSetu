@@ -109,6 +109,11 @@ function HolographicDisplay({
 }
 
 export default function PredictPage() {
+  const [dimensions, setDimensions] = useState({ width: 1000, height: 800 });
+  useEffect(() => {
+    setDimensions({ width: window.innerWidth, height: window.innerHeight });
+  }, []);
+
   const [modelFile, setModelFile] = useState<File | null>(null);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [prediction, setPrediction] = useState("");
@@ -266,8 +271,8 @@ export default function PredictPage() {
             key={i}
             className="absolute w-1 h-1 bg-cyan-400/20 rounded-full"
             animate={{
-              x: [0, Math.random() * window.innerWidth],
-              y: [0, Math.random() * window.innerHeight],
+              x: [0, Math.random() * dimensions.width],
+              y: [0, Math.random() * dimensions.height],
             }}
             transition={{
               duration: Math.random() * 20 + 10,
@@ -275,8 +280,8 @@ export default function PredictPage() {
               ease: "linear",
             }}
             style={{
-              left: Math.random() * window.innerWidth,
-              top: Math.random() * window.innerHeight,
+              left: Math.random() * dimensions.width,
+              top: Math.random() * dimensions.height,
             }}
           />
         ))}
