@@ -59,7 +59,7 @@ class MediaPipeClient {
         outputFacialTransformationMatrixes: options.outputFacialTransformationMatrixes,
         minTrackingConfidence: options.minTrackingConfidence,
         minDetectionConfidence: options.minDetectionConfidence
-      })
+      } as any)
       this.isInitialized = true
       console.log("MediaPipe client initialized successfully")
     } catch (error) {
