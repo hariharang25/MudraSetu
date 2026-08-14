@@ -54,7 +54,8 @@ class AttentionWeightedAverage(tf.keras.layers.Layer):
 def load_model_with_custom_objects(model_path):
     """Loads a Keras model with custom objects and recompiles."""
     custom_objects = {
-        'AttentionWeightedAverage': AttentionWeightedAverage
+        'AttentionWeightedAverage': AttentionWeightedAverage,
+        'Orthogonal': tf.keras.initializers.Orthogonal
     }
     try:
         print(f"Attempting to load model from: {model_path}")
