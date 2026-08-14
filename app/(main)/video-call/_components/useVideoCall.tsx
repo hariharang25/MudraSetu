@@ -403,9 +403,10 @@ export function useVideoCall() {
         socketRef.current = null;
       }
 
-      // Build the WebSocket URL: always target the backend on port 8000
-      const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
-      const backendHost = "localhost:8000"; // Hardcode to localhost:8000 to match working fetch calls
+      // Build the WebSocket URL: target the backend configured in process.env.NEXT_PUBLIC_API_URL or port 8000
+      const apiHost = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+      const protocol = apiHost.startsWith("https") ? "wss:" : "ws:";
+      const backendHost = apiHost.replace(/^https?:\/\//, "");
 
       // Trim / encode the roomId to avoid accidental spaces or special chars
       const cleanRoomId = encodeURIComponent(roomId.trim());
@@ -693,8 +694,9 @@ export function useVideoCall() {
         const stream = await initializeMedia();
         console.log("Media step done (stream present:", !!stream, "), creating room...");
 
+        const backendUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
         const response = await fetch(
-          "http://localhost:8000/api/video-call/create-room",
+          `${backendUrl}/api/video-call/create-room`,
           { method: "POST" }
         );
 
@@ -734,8 +736,9 @@ export function useVideoCall() {
 
         // Step 2: Check if room exists on the server.
         console.log(`Verifying room with ID: [${roomId.trim()}]`);
+        const backendUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
         const checkResponse = await fetch(
-          `http://localhost:8000/api/video-call/rooms/${roomId.trim()}`
+          `${backendUrl}/api/video-call/rooms/${roomId.trim()}`
         );
 
         if (!checkResponse.ok) {

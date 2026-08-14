@@ -171,7 +171,10 @@ export function useSignLanguageRecognition() {
   }, [])
 
   const connectSocket = useCallback(() => {
-    const socket = new WebSocket("ws://localhost:8000/ws/predict")
+    const apiHost = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
+    const wsProtocol = apiHost.startsWith("https") ? "wss:" : "ws:"
+    const host = apiHost.replace(/^https?:\/\//, "")
+    const socket = new WebSocket(`${wsProtocol}//${host}/ws/predict`)
 
     socket.onopen = () => {
       console.log("WebSocket connection established.")

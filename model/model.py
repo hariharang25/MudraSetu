@@ -430,7 +430,10 @@ def main():
 
     best_model_path = os.path.join(CONFIG['model_save_path'], f'{model_checkpoint_name}_best.keras')
     
-    custom_objects_for_loading = {'AttentionWeightedAverage': AttentionWeightedAverage}
+    custom_objects_for_loading = {
+        'AttentionWeightedAverage': AttentionWeightedAverage,
+        'Orthogonal': tf.keras.initializers.Orthogonal
+    }
 
     if os.path.exists(best_model_path):
         print(f"Loading best model from: {best_model_path}")

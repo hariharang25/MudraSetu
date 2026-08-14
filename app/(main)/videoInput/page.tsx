@@ -116,7 +116,8 @@ export default function VideoPredictPage() {
         setProgress((prev) => Math.min(prev + Math.random() * 15, 90));
       }, 500);
 
-      const res = await fetch("http://localhost:8000/api/video-predict", {
+      const backendUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
+      const res = await fetch(`${backendUrl}/api/video-predict`, {
         method: "POST",
         body: formData,
       });
